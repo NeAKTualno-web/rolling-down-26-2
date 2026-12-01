@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "dev.enjarai.rollingdowninthedeep.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "LocalPlayerMixin",
+    "EntityMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "PlayerRendererMixin"
+  ],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
