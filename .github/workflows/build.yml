@@ -2,6 +2,8 @@ name: build
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +29,10 @@ jobs:
         with:
           name: mod-jar
           path: build/libs/*.jar
+      - name: Publish release
+        if: github.ref == 'refs/heads/port-1.21.1-neoforge-0.2.2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v0.2.2-1.21.1-neoforge --cleanup-tag -y || true
+          gh release create v0.2.2-1.21.1-neoforge build/libs/*.jar --target ${{ github.sha }} --prerelease --title "0.2.2 for 1.21.1 NeoForge" --notes "Port of Rolling Down in the Deep 0.2.2 (26.2 Fabric) to 1.21.1 NeoForge. Untested in-game."
