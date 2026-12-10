@@ -66,16 +66,25 @@ public class RollingDownInTheDeep implements ClientModInitializer {
 
         if (!SwimConfig.INSTANCE.strafeDoStrafe) moveInput.x = 0f;
 
+        float vertical = 0f;
         if (client.options.keyJump.isDown()) {
-            moveInput.add(0f, 1.0f, 0f);
+            vertical += 1.0f;
             speed += 0.006f;
         }
         if (client.options.keyShift.isDown()) {
-            moveInput.add(0f, -1.0f, 0f);
+            vertical -= 1.0f;
             speed += 0.006f;
         }
 
-        moveInput.mul(matrix);
+        if (SwimConfig.INSTANCE.verticalKeysFollowCamera) {
+            // Old behaviour: up/down are relative to the body, so looking down turns "sneak" into "swim backwards"
+            moveInput.add(0f, vertical, 0f);
+            moveInput.mul(matrix);
+        } else {
+            // Jump and sneak always move straight up/down in the world
+            moveInput.mul(matrix);
+            moveInput.add(0f, vertical, 0f);
+        }
 
         if (moveInput.lengthSquared() > 1f) {
             moveInput.normalize();

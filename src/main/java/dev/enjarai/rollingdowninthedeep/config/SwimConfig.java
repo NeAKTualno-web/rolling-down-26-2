@@ -25,6 +25,9 @@ public class SwimConfig extends AbstractModConfig {
     public double mouseSensitivityRoll = 1.0;
     public double keyTurnSensitivity = 1.0;
 
+    /// When true, jump/sneak move up/down relative to where the camera points (looking down makes sneak swim backwards)
+    public boolean verticalKeysFollowCamera = false;
+
     /// Multiplier for all mouse turning while swimming
     public double turnSpeed = 1.0;
     /// Extra multiplier applied while the "fast turn" key is held
