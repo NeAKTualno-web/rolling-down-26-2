@@ -10,6 +10,8 @@
   "config.rolling_down_in_the_deep.general.speed_effects": "Эффекты скорости при плавании",
   "config.rolling_down_in_the_deep.general.speed_effects.description": "Скорость плавания зависит от вашей скорости передвижения: учитываются маяк, эффекты скорости и замедления, модификаторы атрибутов.",
   "config.rolling_down_in_the_deep.general.swap_yaw_and_roll": "Поменять местами рыскание и крен мыши",
+  "config.rolling_down_in_the_deep.general.vertical_keys_follow_camera": "Прыжок/присед по направлению камеры",
+  "config.rolling_down_in_the_deep.general.vertical_keys_follow_camera.description": "По умолчанию выключено: прыжок и присед двигают строго вверх и вниз по миру. Включено: движение относительно взгляда, и если смотреть вниз и приседать, вас понесёт назад.",
   "config.rolling_down_in_the_deep.general.sensitivity": "Чувствительность при плавании",
   "config.rolling_down_in_the_deep.general.sensitivity.mouse_pitch": "Мышь: тангаж (вверх/вниз)",
   "config.rolling_down_in_the_deep.general.sensitivity.mouse_yaw": "Мышь: рыскание (влево/вправо)",

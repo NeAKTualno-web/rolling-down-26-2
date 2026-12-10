@@ -10,6 +10,8 @@
   "config.rolling_down_in_the_deep.general.speed_effects": "Speed Effects While Swimming",
   "config.rolling_down_in_the_deep.general.speed_effects.description": "Swimming speed follows your movement speed: beacons, Speed and Slowness effects and attribute modifiers all apply.",
   "config.rolling_down_in_the_deep.general.swap_yaw_and_roll": "Swap Mouse Yaw and Roll",
+  "config.rolling_down_in_the_deep.general.vertical_keys_follow_camera": "Jump/Sneak Follow Camera",
+  "config.rolling_down_in_the_deep.general.vertical_keys_follow_camera.description": "Off by default: Jump and Sneak move straight up/down in the world. On: they move relative to where you look, so sneaking while looking down swims you backwards.",
   "config.rolling_down_in_the_deep.general.sensitivity": "Swimming Sensitivity",
   "config.rolling_down_in_the_deep.general.sensitivity.mouse_pitch": "Mouse Pitch (up/down)",
   "config.rolling_down_in_the_deep.general.sensitivity.mouse_yaw": "Mouse Yaw (left/right)",
