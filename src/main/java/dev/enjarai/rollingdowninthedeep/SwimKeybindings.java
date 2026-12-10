@@ -16,6 +16,11 @@ public class SwimKeybindings {
         GLFW.GLFW_KEY_O,
         CATEGORY
     );
+    public static final KeyMapping FAST_TURN = new KeyMapping(
+        "key.rolling_down_in_the_deep.fast_turn",
+        GLFW.GLFW_KEY_V,
+        CATEGORY
+    );
     public static final KeyMapping OPEN_CONFIG = new KeyMapping(
         "key.rolling_down_in_the_deep.open_config",
         InputConstants.UNKNOWN.getValue(),

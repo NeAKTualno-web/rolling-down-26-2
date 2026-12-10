@@ -25,6 +25,14 @@ public class SwimConfig extends AbstractModConfig {
     public double mouseSensitivityRoll = 1.0;
     public double keyTurnSensitivity = 1.0;
 
+    /// Multiplier for all mouse turning while swimming
+    public double turnSpeed = 1.0;
+    /// Extra multiplier applied while the "fast turn" key is held
+    public double fastTurnMultiplier = 2.5;
+    /// By default Do a Barrel Roll's own mouse sensitivity (its yaw defaults to 0.4) is divided out,
+    /// so the swimming sensitivities above are absolute. Enable to stack both again.
+    public boolean useDabrSensitivity = false;
+
     public double strafeRollStrength = 0.2;
     public double strafeYawStrength = 1;
 

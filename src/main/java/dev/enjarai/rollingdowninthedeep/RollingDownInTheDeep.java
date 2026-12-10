@@ -36,6 +36,7 @@ public class RollingDownInTheDeep implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(SwimKeybindings::clientTick);
         KeyMappingHelper.registerKeyMapping(SwimKeybindings.TOGGLE_ENABLED);
+        KeyMappingHelper.registerKeyMapping(SwimKeybindings.FAST_TURN);
         KeyMappingHelper.registerKeyMapping(SwimKeybindings.OPEN_CONFIG);
 
         SWIM_GROUP.trueIf(RollingDownInTheDeep::shouldRoll);

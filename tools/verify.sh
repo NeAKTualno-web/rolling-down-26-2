@@ -21,3 +21,6 @@ echo; echo "### AvatarRenderState swimming field"; jp net.minecraft.client.rende
 echo; echo "### Player ledge-related methods"; jp net.minecraft.world.entity.player.Player | grep -i -E 'BackOff|Edge|StayingOn|clipAt'
 echo; echo "### Player.maybeBackOffFromEdge body (calls)"; body net.minecraft.world.entity.player.Player 'maybeBackOffFromEdge' 'invoke'
 echo; echo "### Entity.isStayingOnGroundSurface"; jp net.minecraft.world.entity.Entity | grep -E 'isStayingOnGroundSurface|isShiftKeyDown'
+echo; echo "### LocalPlayer.connection field"; jp net.minecraft.client.player.LocalPlayer | grep -E ' connection;'
+echo; echo "### ServerboundPlayerCommandPacket.Action constants"; jp 'net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket$Action' | grep -E 'STOP_SPRINTING|START_SPRINTING'
+echo; echo "### ServerboundPlayerCommandPacket ctor"; jp net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket | grep -E 'ServerboundPlayerCommandPacket\('

@@ -37,10 +37,28 @@ public class CameraModifiers {
             pitch = -pitch;
         }
 
-        pitch *= SwimConfig.INSTANCE.mouseSensitivityPitch;
-        yaw *= SwimConfig.INSTANCE.mouseSensitivityYaw;
-        roll *= SwimConfig.INSTANCE.mouseSensitivityRoll;
+        double turn = SwimConfig.INSTANCE.turnSpeed;
+        if (SwimKeybindings.FAST_TURN.isDown()) {
+            turn *= SwimConfig.INSTANCE.fastTurnMultiplier;
+        }
+
+        pitch *= SwimConfig.INSTANCE.mouseSensitivityPitch * turn;
+        yaw *= SwimConfig.INSTANCE.mouseSensitivityYaw * turn;
+        roll *= SwimConfig.INSTANCE.mouseSensitivityRoll * turn;
+
+        if (!SwimConfig.INSTANCE.useDabrSensitivity) {
+            // Do a Barrel Roll multiplies the result by its own desktop sensitivity afterwards
+            // (yaw is 0.4 by default, which makes swimming turns feel stiff). Cancel it out.
+            var dabr = ModConfig.INSTANCE.getDesktopSensitivity();
+            pitch /= nonZero(dabr.pitch);
+            yaw /= nonZero(dabr.yaw);
+            roll /= nonZero(dabr.roll);
+        }
 
         return RotationInstant.of(pitch, yaw, roll);
+    }
+
+    private static double nonZero(double value) {
+        return Math.abs(value) < 1.0E-3 ? 1.0 : value;
     }
 }

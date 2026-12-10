@@ -1,7 +1,7 @@
 name: build
 on:
   push:
-    branches: [port]
+    branches: [port, 'fixes-**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,9 +31,11 @@ jobs:
         run: |
           cd /tmp/out
           git init -q
-          git checkout -q -b build-output
+          OUT=build-output
+          if [ "${GITHUB_REF_NAME}" != "port" ]; then OUT="build-output-$(echo "${GITHUB_REF_NAME}" | tr '/' '-')"; fi
+          git checkout -q -b "$OUT"
           git config user.name "build-bot"
           git config user.email "build-bot@users.noreply.github.com"
           git add -A
           git commit -qm "build output for ${{ github.sha }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" build-output
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$OUT"
