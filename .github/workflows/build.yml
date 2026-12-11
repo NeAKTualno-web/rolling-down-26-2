@@ -1,7 +1,7 @@
 name: build
 on:
   push:
-    branches: [port, 'fixes-**']
+    branches: [port, 'fixes-**', 'creative-flight']
   workflow_dispatch:
 permissions:
   contents: write

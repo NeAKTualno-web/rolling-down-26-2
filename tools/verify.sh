@@ -24,3 +24,12 @@ echo; echo "### Entity.isStayingOnGroundSurface"; jp net.minecraft.world.entity.
 echo; echo "### LocalPlayer.connection field"; jp net.minecraft.client.player.LocalPlayer | grep -E ' connection;'
 echo; echo "### ServerboundPlayerCommandPacket.Action constants"; jp 'net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket$Action' | grep -E 'STOP_SPRINTING|START_SPRINTING'
 echo; echo "### ServerboundPlayerCommandPacket ctor"; jp net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket | grep -E 'ServerboundPlayerCommandPacket\('
+echo; echo "######## CREATIVE FLIGHT DIAGNOSTICS ########"
+echo; echo "### methods named travel* / getFlyingSpeed"; jp net.minecraft.world.entity.LivingEntity | grep -E ' (travel[A-Za-z]*|getFlyingSpeed|getFrictionInfluencedSpeed|moveRelative)\('; jp net.minecraft.world.entity.player.Player | grep -E ' (travel[A-Za-z]*|getFlyingSpeed|getSpeed)\('
+echo; echo "### Player.travel invokes"; body net.minecraft.world.entity.player.Player ' travel[(]' 'invoke'
+echo; echo "### LocalPlayer.aiStep: flying/abilities/getFlyingSpeed/setDeltaMovement"; body net.minecraft.client.player.LocalPlayer ' aiStep[(]' 'Abilities'; body net.minecraft.client.player.LocalPlayer ' aiStep[(]' 'getFlyingSpeed'; body net.minecraft.client.player.LocalPlayer ' aiStep[(]' 'setDeltaMovement'
+echo; echo "### Player.aiStep: flying related"; body net.minecraft.world.entity.player.Player ' aiStep[(]' 'Abilities'; body net.minecraft.world.entity.player.Player ' aiStep[(]' 'getFlyingSpeed'
+echo; echo "### LivingEntity.travel invokes"; body net.minecraft.world.entity.LivingEntity ' travel[(]' 'invoke'
+echo; echo "### LivingEntity.travelInAir invokes"; body net.minecraft.world.entity.LivingEntity ' travelInAir[(]' 'invoke'
+echo; echo "### Abilities members"; jp net.minecraft.world.entity.player.Abilities | grep -E 'flying|getFlyingSpeed|mayfly'
+echo; echo "### Player: any flying-speed override"; jp net.minecraft.world.entity.player.Player | grep -E 'getFlyingSpeed|isFlying'
