@@ -1,12 +1,8 @@
 {
   "required": true,
-  "package": "dev.enjarai.rollingdowninthedeep.mixin",
+  "package": "dev.enjarai.rollingupinthesky.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "AvatarRendererMixin",
-    "EntityMixin",
-    "LivingEntityMixin",
-    "LocalPlayerMixin",
     "PlayerMixin"
   ],
   "mixins": [],

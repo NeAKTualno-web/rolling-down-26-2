@@ -1,34 +1,32 @@
 {
 	"schemaVersion": 1,
-	"id": "rolling_down_in_the_deep",
+	"id": "rolling_up_in_the_sky",
 	"version": "${version}",
-	"name": "Rolling Down in the Deep",
-	"description": "An addon to Do A Barrel Roll to extend its features to swimming and diving. (Unofficial port to Minecraft 26.2)",
+	"name": "Rolling Up in the Sky",
+	"description": "An addon to Do A Barrel Roll that adds free, camera-relative flight to creative mode. (Unofficial, Minecraft 26.2; based on Rolling Down in the Deep by enjarai)",
 	"authors": [
-		"enjarai"
+		"enjarai (original Rolling Down in the Deep)",
+		"NeAKTualno-web"
 	],
 	"contact": {
 		"homepage": "https://github.com/NeAKTualno-web/rolling-down-26-2",
-		"sources": "https://github.com/NeAKTualno-web/rolling-down-26-2/tree/port",
+		"sources": "https://github.com/NeAKTualno-web/rolling-down-26-2/tree/creative-flight",
 		"issues": "https://github.com/NeAKTualno-web/rolling-down-26-2/issues"
 	},
 	"license": "MIT",
-	"icon": "assets/rolling_down_in_the_deep/icon.png",
+	"icon": "assets/rolling_up_in_the_sky/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"dev.enjarai.rollingdowninthedeep.RollingDownInTheDeep"
+			"dev.enjarai.rollingupinthesky.RollingUpInTheSky"
 		],
 		"modmenu": [
-			"dev.enjarai.rollingdowninthedeep.compat.modmenu.ModMenuIntegration"
-		],
-		"cicada": [
-			"dev.enjarai.rollingdowninthedeep.CicadaInitializer"
+			"dev.enjarai.rollingupinthesky.compat.modmenu.ModMenuIntegration"
 		]
 	},
 	"mixins": [
 		{
-			"config": "rolling_down_in_the_deep.mixins.json",
+			"config": "rolling_up_in_the_sky.mixins.json",
 			"environment": "client"
 		}
 	],

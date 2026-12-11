@@ -26,7 +26,7 @@ repositories {
 
 loom {
 	mods {
-		"rolling_down_in_the_deep" {
+		"rolling_up_in_the_sky" {
 			sourceSet sourceSets.main
 		}
 	}

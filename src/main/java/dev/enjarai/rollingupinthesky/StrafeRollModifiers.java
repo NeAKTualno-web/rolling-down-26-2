@@ -1,6 +1,6 @@
-package dev.enjarai.rollingdowninthedeep;
+package dev.enjarai.rollingupinthesky;
 
-import dev.enjarai.rollingdowninthedeep.config.SwimConfig;
+import dev.enjarai.rollingupinthesky.config.FlightConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
@@ -22,35 +22,35 @@ public class StrafeRollModifiers {
         double yawDelta = 0;
         double speedMult;
 
-        if (SwimConfig.INSTANCE.velocityEnable) {
+        if (FlightConfig.INSTANCE.velocityEnable) {
             speedMult = 1 + (Math.clamp(
                 // 0.5 / Base Velocity = 2.835
                 player.getDeltaMovement().length() * 2.835,
-                SwimConfig.INSTANCE.velocityMin,
-                SwimConfig.INSTANCE.velocityMax
-            ) * SwimConfig.INSTANCE.velocityScale);
+                FlightConfig.INSTANCE.velocityMin,
+                FlightConfig.INSTANCE.velocityMax
+            ) * FlightConfig.INSTANCE.velocityScale);
         } else {
             speedMult = 1.0;
         }
 
-        double velocityStrength = 50 * speedMult * SwimConfig.INSTANCE.keyTurnSensitivity;
+        double velocityStrength = 50 * speedMult * FlightConfig.INSTANCE.keyTurnSensitivity;
 
         if (options.keyLeft.isDown() && !options.keyRight.isDown()) {
-            rollDelta = -SwimConfig.INSTANCE.strafeRollStrength;
-            yawDelta = -SwimConfig.INSTANCE.strafeYawStrength;
+            rollDelta = -FlightConfig.INSTANCE.strafeRollStrength;
+            yawDelta = -FlightConfig.INSTANCE.strafeYawStrength;
         } else if (options.keyRight.isDown() && !options.keyLeft.isDown()) {
-            rollDelta = SwimConfig.INSTANCE.strafeRollStrength;
-            yawDelta = SwimConfig.INSTANCE.strafeYawStrength;
+            rollDelta = FlightConfig.INSTANCE.strafeRollStrength;
+            yawDelta = FlightConfig.INSTANCE.strafeYawStrength;
         }
 
         rollDelta *= velocityStrength;
         yawDelta *= velocityStrength;
 
-        if (SwimConfig.INSTANCE.smoothing.strafeSmoothingEnabled) {
+        if (FlightConfig.INSTANCE.smoothing.strafeSmoothingEnabled) {
             rollDelta = STRAFE_ROLL_SMOOTHER.getNewDeltaValue(rollDelta,
-                1 / SwimConfig.INSTANCE.smoothing.values.roll * context.getRenderDelta());
+                1 / FlightConfig.INSTANCE.smoothing.values.roll * context.getRenderDelta());
             yawDelta = STRAFE_YAW_SMOOTHER.getNewDeltaValue(yawDelta,
-                1 / SwimConfig.INSTANCE.smoothing.values.yaw * context.getRenderDelta());
+                1 / FlightConfig.INSTANCE.smoothing.values.yaw * context.getRenderDelta());
         }
 
         return rotationInstant.add(0, yawDelta * context.getRenderDelta(), rollDelta * context.getRenderDelta());

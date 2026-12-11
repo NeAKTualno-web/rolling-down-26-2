@@ -1,6 +1,6 @@
-package dev.enjarai.rollingdowninthedeep;
+package dev.enjarai.rollingupinthesky;
 
-import dev.enjarai.rollingdowninthedeep.config.SwimConfig;
+import dev.enjarai.rollingupinthesky.config.FlightConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -19,11 +19,11 @@ import org.joml.Matrix3d;
 import org.joml.Vector3f;
 import org.slf4j.Logger;
 
-public class RollingDownInTheDeep implements ClientModInitializer {
-    public static final String MOD_ID = "rolling_down_in_the_deep";
+public class RollingUpInTheSky implements ClientModInitializer {
+    public static final String MOD_ID = "rolling_up_in_the_sky";
     public static final Logger LOGGER = ProperLogger.getLogger(MOD_ID);
 
-    public static final RollGroup SWIM_GROUP = RollGroup.of(id("swimming"));
+    public static final RollGroup FLY_GROUP = RollGroup.of(id("flying"));
     public static final RollGroup DABR_GROUP = RollGroup.of(Identifier.fromNamespaceAndPath("do_a_barrel_roll", "fall_flying"));
 
     public static final SmoothDouble YAW_SMOOTHER = new SmoothDouble();
@@ -32,29 +32,29 @@ public class RollingDownInTheDeep implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        SwimConfig.touch();
+        FlightConfig.touch();
 
-        ClientTickEvents.END_CLIENT_TICK.register(SwimKeybindings::clientTick);
-        KeyMappingHelper.registerKeyMapping(SwimKeybindings.TOGGLE_ENABLED);
-        KeyMappingHelper.registerKeyMapping(SwimKeybindings.FAST_TURN);
-        KeyMappingHelper.registerKeyMapping(SwimKeybindings.OPEN_CONFIG);
+        ClientTickEvents.END_CLIENT_TICK.register(FlightKeybindings::clientTick);
+        KeyMappingHelper.registerKeyMapping(FlightKeybindings.TOGGLE_ENABLED);
+        KeyMappingHelper.registerKeyMapping(FlightKeybindings.FAST_TURN);
+        KeyMappingHelper.registerKeyMapping(FlightKeybindings.OPEN_CONFIG);
 
-        SWIM_GROUP.trueIf(RollingDownInTheDeep::shouldRoll);
+        FLY_GROUP.trueIf(RollingUpInTheSky::shouldFly);
 
         RollEvents.EARLY_CAMERA_MODIFIERS.register(context -> context
                         .useModifier(CameraModifiers::configureRotation),
-                1000, () -> SWIM_GROUP.get() && !DABR_GROUP.get());
+                1000, () -> FLY_GROUP.get() && !DABR_GROUP.get());
         RollEvents.EARLY_CAMERA_MODIFIERS.register(context -> context
                         .useModifier(StrafeRollModifiers::applyStrafeRoll),
-                2000, () -> SWIM_GROUP.get() && !DABR_GROUP.get());
+                2000, () -> FLY_GROUP.get() && !DABR_GROUP.get());
         RollEvents.LATE_CAMERA_MODIFIERS.register(context -> context
                         .useModifier(RotationModifiers.smoothing(
                                 PITCH_SMOOTHER,
                                 YAW_SMOOTHER,
                                 ROLL_SMOOTHER,
-                                SwimConfig.INSTANCE.smoothing.values
+                                FlightConfig.INSTANCE.smoothing.values
                         )),
-                3000, () -> SWIM_GROUP.get() && !DABR_GROUP.get() && SwimConfig.INSTANCE.smoothing.smoothingEnabled);
+                3000, () -> FLY_GROUP.get() && !DABR_GROUP.get() && FlightConfig.INSTANCE.smoothing.smoothingEnabled);
     }
 
     public static Vector3f movementInputToVelocity(LocalPlayer player, Vector3f moveInput, float speed) {
@@ -64,27 +64,11 @@ public class RollingDownInTheDeep implements ClientModInitializer {
                 .rotateX(player.getXRot() * MagicNumbers.TORAD)
                 .rotateZ(((RollEntity) player).doABarrelRoll$getRoll() * MagicNumbers.TORAD);
 
-        if (!SwimConfig.INSTANCE.strafeDoStrafe) moveInput.x = 0f;
+        if (!FlightConfig.INSTANCE.strafeDoStrafe) moveInput.x = 0f;
 
-        float vertical = 0f;
-        if (client.options.keyJump.isDown()) {
-            vertical += 1.0f;
-            speed += 0.006f;
-        }
-        if (client.options.keyShift.isDown()) {
-            vertical -= 1.0f;
-            speed += 0.006f;
-        }
-
-        if (SwimConfig.INSTANCE.verticalKeysFollowCamera) {
-            // Old behaviour: up/down are relative to the body, so looking down turns "sneak" into "swim backwards"
-            moveInput.add(0f, vertical, 0f);
-            moveInput.mul(matrix);
-        } else {
-            // Jump and sneak always move straight up/down in the world
-            moveInput.mul(matrix);
-            moveInput.add(0f, vertical, 0f);
-        }
+        // Jump and sneak are handled by vanilla creative flying (straight up/down in the world),
+        // so only the horizontal input is turned into a camera-relative thrust here.
+        moveInput.mul(matrix);
 
         if (moveInput.lengthSquared() > 1f) {
             moveInput.normalize();
@@ -95,14 +79,21 @@ public class RollingDownInTheDeep implements ClientModInitializer {
         return moveInput;
     }
 
-    public static boolean shouldRoll() {
+    /// True while the local player is flying in creative (or spectator) mode in the air
+    public static boolean shouldFly() {
         var player = Minecraft.getInstance().player;
-        return enabled() && player != null && player.isSwimming() && player.isUnderWater();
+        return enabled() && player != null
+                && player.getAbilities().flying
+                && !player.onGround()
+                && !player.isPassenger()
+                && !player.isFallFlying()
+                && !player.isInWater()
+                && !player.isInLava();
     }
 
     public static boolean enabled() {
         // The addon is also off whenever Do a Barrel Roll itself is disabled
-        return SwimConfig.INSTANCE.enabled && ModConfig.INSTANCE.getModEnabled();
+        return FlightConfig.INSTANCE.enabled && ModConfig.INSTANCE.getModEnabled();
     }
 
     public static Identifier id(String path) {

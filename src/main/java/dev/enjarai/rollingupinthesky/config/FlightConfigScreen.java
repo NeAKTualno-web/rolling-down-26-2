@@ -1,6 +1,6 @@
-package dev.enjarai.rollingdowninthedeep.config;
+package dev.enjarai.rollingupinthesky.config;
 
-import dev.enjarai.rollingdowninthedeep.compat.yacl.YACLImplementation;
+import dev.enjarai.rollingupinthesky.compat.yacl.YACLImplementation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -11,7 +11,7 @@ import nl.enjarai.doabarrelroll.compat.Compat;
 
 import java.net.URI;
 
-public class SwimConfigScreen {
+public class FlightConfigScreen {
     public static Screen create(Screen parent) {
         if (!Compat.isYACLLoaded()) {
             return new ConfirmScreen((result) -> {

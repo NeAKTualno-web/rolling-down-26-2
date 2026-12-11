@@ -1,8 +1,8 @@
-package dev.enjarai.rollingdowninthedeep.compat.yacl;
+package dev.enjarai.rollingupinthesky.compat.yacl;
 
-import dev.enjarai.rollingdowninthedeep.RollingDownInTheDeep;
-import dev.enjarai.rollingdowninthedeep.SwimKeybindings;
-import dev.enjarai.rollingdowninthedeep.config.SwimConfig;
+import dev.enjarai.rollingupinthesky.RollingUpInTheSky;
+import dev.enjarai.rollingupinthesky.FlightKeybindings;
+import dev.enjarai.rollingupinthesky.config.FlightConfig;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
@@ -18,86 +18,78 @@ public class YACLImplementation {
                         .name(getText("general"))
                         .option(getBooleanOption("general", "mod_enabled", false, false)
                                 .description(OptionDescription.createBuilder()
-                                        .text(Component.translatable("config.rolling_down_in_the_deep.general.mod_enabled.description",
-                                                SwimKeybindings.TOGGLE_ENABLED.getTranslatedKeyMessage()))
+                                        .text(Component.translatable("config.rolling_up_in_the_sky.general.mod_enabled.description",
+                                                FlightKeybindings.TOGGLE_ENABLED.getTranslatedKeyMessage()))
                                         .build())
-                                .binding(true, () -> SwimConfig.INSTANCE.enabled, value -> SwimConfig.INSTANCE.enabled = value)
+                                .binding(true, () -> FlightConfig.INSTANCE.enabled, value -> FlightConfig.INSTANCE.enabled = value)
                                 .build())
-                        .option(getBooleanOption("general", "persistent_swimming", true, false)
-                                .binding(true, () -> SwimConfig.INSTANCE.persistentSwimming, value -> SwimConfig.INSTANCE.persistentSwimming = value)
-                                .build())
-                        .option(getBooleanOption("general", "stand_on_bottom", true, false)
-                                .binding(true, () -> SwimConfig.INSTANCE.standOnBottom, value -> SwimConfig.INSTANCE.standOnBottom = value)
-                                .build())
-                        .option(getBooleanOption("general", "speed_effects", true, false)
-                                .binding(true, () -> SwimConfig.INSTANCE.applySpeedEffects, value -> SwimConfig.INSTANCE.applySpeedEffects = value)
-                                .build())
-                        .option(getBooleanOption("general", "vertical_keys_follow_camera", true, false)
-                                .binding(false, () -> SwimConfig.INSTANCE.verticalKeysFollowCamera, value -> SwimConfig.INSTANCE.verticalKeysFollowCamera = value)
+                        .option(getOption(Double.class, "general", "fly_speed", true, false)
+                                .controller(option -> getDoubleSlider(option, 0.2, 5, 0.05))
+                                .binding(1.0, () -> FlightConfig.INSTANCE.flySpeedMultiplier, value -> FlightConfig.INSTANCE.flySpeedMultiplier = value)
                                 .build())
                         .option(getBooleanOption("general", "swap_yaw_and_roll", true, false)
-                                .binding(false, () -> SwimConfig.INSTANCE.swapYawAndRoll, value -> SwimConfig.INSTANCE.swapYawAndRoll = value)
+                                .binding(false, () -> FlightConfig.INSTANCE.swapYawAndRoll, value -> FlightConfig.INSTANCE.swapYawAndRoll = value)
                                 .build())
                         .group(OptionGroup.createBuilder()
                                 .name(getText("general", "sensitivity"))
                                 .option(getOption(Double.class, "general.sensitivity", "mouse_pitch", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 5, 0.05))
-                                        .binding(1.0, () -> SwimConfig.INSTANCE.mouseSensitivityPitch, value -> SwimConfig.INSTANCE.mouseSensitivityPitch = value)
+                                        .binding(1.0, () -> FlightConfig.INSTANCE.mouseSensitivityPitch, value -> FlightConfig.INSTANCE.mouseSensitivityPitch = value)
                                         .build())
                                 .option(getOption(Double.class, "general.sensitivity", "mouse_yaw", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 5, 0.05))
-                                        .binding(1.0, () -> SwimConfig.INSTANCE.mouseSensitivityYaw, value -> SwimConfig.INSTANCE.mouseSensitivityYaw = value)
+                                        .binding(1.0, () -> FlightConfig.INSTANCE.mouseSensitivityYaw, value -> FlightConfig.INSTANCE.mouseSensitivityYaw = value)
                                         .build())
                                 .option(getOption(Double.class, "general.sensitivity", "mouse_roll", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 5, 0.05))
-                                        .binding(1.0, () -> SwimConfig.INSTANCE.mouseSensitivityRoll, value -> SwimConfig.INSTANCE.mouseSensitivityRoll = value)
+                                        .binding(1.0, () -> FlightConfig.INSTANCE.mouseSensitivityRoll, value -> FlightConfig.INSTANCE.mouseSensitivityRoll = value)
                                         .build())
                                 .option(getOption(Double.class, "general.sensitivity", "turn_speed", true, false)
                                         .controller(option -> getDoubleSlider(option, 0.2, 5, 0.05))
-                                        .binding(1.0, () -> SwimConfig.INSTANCE.turnSpeed, value -> SwimConfig.INSTANCE.turnSpeed = value)
+                                        .binding(1.0, () -> FlightConfig.INSTANCE.turnSpeed, value -> FlightConfig.INSTANCE.turnSpeed = value)
                                         .build())
                                 .option(getOption(Double.class, "general.sensitivity", "fast_turn", true, false)
                                         .controller(option -> getDoubleSlider(option, 1, 10, 0.1))
-                                        .binding(2.5, () -> SwimConfig.INSTANCE.fastTurnMultiplier, value -> SwimConfig.INSTANCE.fastTurnMultiplier = value)
+                                        .binding(2.5, () -> FlightConfig.INSTANCE.fastTurnMultiplier, value -> FlightConfig.INSTANCE.fastTurnMultiplier = value)
                                         .build())
                                 .option(getBooleanOption("general.sensitivity", "use_dabr_sensitivity", true, false)
-                                        .binding(false, () -> SwimConfig.INSTANCE.useDabrSensitivity, value -> SwimConfig.INSTANCE.useDabrSensitivity = value)
+                                        .binding(false, () -> FlightConfig.INSTANCE.useDabrSensitivity, value -> FlightConfig.INSTANCE.useDabrSensitivity = value)
                                         .build())
                                 .option(getOption(Double.class, "general.sensitivity", "key_turn", true, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 10, 0.1))
-                                        .binding(1.0, () -> SwimConfig.INSTANCE.keyTurnSensitivity, value -> SwimConfig.INSTANCE.keyTurnSensitivity = value)
+                                        .binding(1.0, () -> FlightConfig.INSTANCE.keyTurnSensitivity, value -> FlightConfig.INSTANCE.keyTurnSensitivity = value)
                                         .build())
                                 .build())
                         .group(OptionGroup.createBuilder()
                                 .name(getText("general", "strafing"))
                                 .option(getOption(Double.class, "general.strafing", "yaw_strength", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 10, 0.1))
-                                        .binding(1.0, () -> SwimConfig.INSTANCE.strafeYawStrength, value -> SwimConfig.INSTANCE.strafeYawStrength = value)
+                                        .binding(1.0, () -> FlightConfig.INSTANCE.strafeYawStrength, value -> FlightConfig.INSTANCE.strafeYawStrength = value)
                                         .build())
                                 .option(getOption(Double.class, "general.strafing", "roll_strength", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 10, 0.1))
-                                        .binding(0.2, () -> SwimConfig.INSTANCE.strafeRollStrength, value -> SwimConfig.INSTANCE.strafeRollStrength = value)
+                                        .binding(0.2, () -> FlightConfig.INSTANCE.strafeRollStrength, value -> FlightConfig.INSTANCE.strafeRollStrength = value)
                                         .build())
                                 .option(getBooleanOption("general.strafing", "do_strafe", true, false)
-                                        .binding(true, () -> SwimConfig.INSTANCE.strafeDoStrafe, value -> SwimConfig.INSTANCE.strafeDoStrafe = value)
+                                        .binding(true, () -> FlightConfig.INSTANCE.strafeDoStrafe, value -> FlightConfig.INSTANCE.strafeDoStrafe = value)
                                         .build())
                                 .build())
                         .group(OptionGroup.createBuilder()
                                 .name(getText("general", "strafe_velocity"))
                                 .option(getBooleanOption("general.strafe_velocity", "do_velocity", true, false)
-                                        .binding(true, () -> SwimConfig.INSTANCE.velocityEnable, value -> SwimConfig.INSTANCE.velocityEnable = value)
+                                        .binding(true, () -> FlightConfig.INSTANCE.velocityEnable, value -> FlightConfig.INSTANCE.velocityEnable = value)
                                         .build())
                                 .option(getOption(Double.class, "general.strafe_velocity", "clamp_min", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.0, 4, 0.05))
-                                        .binding(0.4, () -> SwimConfig.INSTANCE.velocityMin, value -> SwimConfig.INSTANCE.velocityMin = value)
+                                        .binding(0.4, () -> FlightConfig.INSTANCE.velocityMin, value -> FlightConfig.INSTANCE.velocityMin = value)
                                         .build())
                                 .option(getOption(Double.class, "general.strafe_velocity", "clamp_max", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.0, 4, 0.05))
-                                        .binding(1.0, () -> SwimConfig.INSTANCE.velocityMax, value -> SwimConfig.INSTANCE.velocityMax = value)
+                                        .binding(1.0, () -> FlightConfig.INSTANCE.velocityMax, value -> FlightConfig.INSTANCE.velocityMax = value)
                                         .build())
                                 .option(getOption(Double.class, "general.strafe_velocity", "scale", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.0, 90, 0.05))
-                                        .binding(8.65, () -> SwimConfig.INSTANCE.velocityScale, value -> SwimConfig.INSTANCE.velocityScale = value)
+                                        .binding(8.65, () -> FlightConfig.INSTANCE.velocityScale, value -> FlightConfig.INSTANCE.velocityScale = value)
                                         .build())
                                 .build())
                         .build()
@@ -105,29 +97,29 @@ public class YACLImplementation {
                 .category(ConfigCategory.createBuilder()
                         .name(getText("smoothing"))
                         .option(getBooleanOption("smoothing", "enabled", false, false)
-                                .binding(true, () -> SwimConfig.INSTANCE.smoothing.smoothingEnabled, value -> SwimConfig.INSTANCE.smoothing.smoothingEnabled = value)
+                                .binding(true, () -> FlightConfig.INSTANCE.smoothing.smoothingEnabled, value -> FlightConfig.INSTANCE.smoothing.smoothingEnabled = value)
                                 .build())
                         .option(getBooleanOption("smoothing", "strafe_enabled", false, false)
-                                .binding(true, () -> SwimConfig.INSTANCE.smoothing.strafeSmoothingEnabled, value -> SwimConfig.INSTANCE.smoothing.strafeSmoothingEnabled = value)
+                                .binding(true, () -> FlightConfig.INSTANCE.smoothing.strafeSmoothingEnabled, value -> FlightConfig.INSTANCE.smoothing.strafeSmoothingEnabled = value)
                                 .build())
                         .group(OptionGroup.createBuilder()
                                 .name(getText("smoothing", "strength"))
                                 .option(getOption(Double.class, "smoothing.strength", "pitch", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 5, 0.1))
-                                        .binding(.5, () -> SwimConfig.INSTANCE.smoothing.values.pitch, value -> SwimConfig.INSTANCE.smoothing.values.pitch = value)
+                                        .binding(.5, () -> FlightConfig.INSTANCE.smoothing.values.pitch, value -> FlightConfig.INSTANCE.smoothing.values.pitch = value)
                                         .build())
                                 .option(getOption(Double.class, "smoothing.strength", "yaw", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 5, 0.1))
-                                        .binding(.5, () -> SwimConfig.INSTANCE.smoothing.values.yaw, value -> SwimConfig.INSTANCE.smoothing.values.yaw = value)
+                                        .binding(.5, () -> FlightConfig.INSTANCE.smoothing.values.yaw, value -> FlightConfig.INSTANCE.smoothing.values.yaw = value)
                                         .build())
                                 .option(getOption(Double.class, "smoothing.strength", "roll", false, false)
                                         .controller(option -> getDoubleSlider(option, 0.1, 5, 0.1))
-                                        .binding(.5, () -> SwimConfig.INSTANCE.smoothing.values.roll, value -> SwimConfig.INSTANCE.smoothing.values.roll = value)
+                                        .binding(.5, () -> FlightConfig.INSTANCE.smoothing.values.roll, value -> FlightConfig.INSTANCE.smoothing.values.roll = value)
                                         .build())
                                 .build())
                         .build()
                 )
-                .save(SwimConfig.INSTANCE::save)
+                .save(FlightConfig.INSTANCE::save)
                 .build()
                 .generateScreen(parent);
     }
@@ -140,7 +132,7 @@ public class YACLImplementation {
             descBuilder.text(getText(category, key + ".description"));
         }
         if (image) {
-            descBuilder.image(RollingDownInTheDeep.id("textures/gui/config/images/" + category + "/" + key + ".png"), 480, 275);
+            descBuilder.image(RollingUpInTheSky.id("textures/gui/config/images/" + category + "/" + key + ".png"), 480, 275);
         }
         builder.description(descBuilder.build());
         return builder;
@@ -152,11 +144,11 @@ public class YACLImplementation {
     }
 
     private static MutableComponent getText(String category, String key) {
-        return Component.translatable("config.rolling_down_in_the_deep." + category + "." + key);
+        return Component.translatable("config.rolling_up_in_the_sky." + category + "." + key);
     }
 
     private static MutableComponent getText(String key) {
-        return Component.translatable("config.rolling_down_in_the_deep." + key);
+        return Component.translatable("config.rolling_up_in_the_sky." + key);
     }
 
     private static DoubleSliderControllerBuilder getDoubleSlider(Option<Double> option, double min, double max, double step) {

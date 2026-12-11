@@ -1,6 +1,6 @@
-package dev.enjarai.rollingdowninthedeep;
+package dev.enjarai.rollingupinthesky;
 
-import dev.enjarai.rollingdowninthedeep.config.SwimConfig;
+import dev.enjarai.rollingupinthesky.config.FlightConfig;
 import net.minecraft.util.SmoothDouble;
 import nl.enjarai.doabarrelroll.api.event.RollContext;
 import nl.enjarai.doabarrelroll.api.rotation.RotationInstant;
@@ -27,7 +27,7 @@ public class CameraModifiers {
         var yaw = rotationInstant.yaw();
         var roll = rotationInstant.roll();
 
-        if (!SwimConfig.INSTANCE.swapYawAndRoll) {
+        if (!FlightConfig.INSTANCE.swapYawAndRoll) {
             var temp = yaw;
             yaw = roll;
             roll = temp;
@@ -37,18 +37,18 @@ public class CameraModifiers {
             pitch = -pitch;
         }
 
-        double turn = SwimConfig.INSTANCE.turnSpeed;
-        if (SwimKeybindings.FAST_TURN.isDown()) {
-            turn *= SwimConfig.INSTANCE.fastTurnMultiplier;
+        double turn = FlightConfig.INSTANCE.turnSpeed;
+        if (FlightKeybindings.FAST_TURN.isDown()) {
+            turn *= FlightConfig.INSTANCE.fastTurnMultiplier;
         }
 
-        pitch *= SwimConfig.INSTANCE.mouseSensitivityPitch * turn;
-        yaw *= SwimConfig.INSTANCE.mouseSensitivityYaw * turn;
-        roll *= SwimConfig.INSTANCE.mouseSensitivityRoll * turn;
+        pitch *= FlightConfig.INSTANCE.mouseSensitivityPitch * turn;
+        yaw *= FlightConfig.INSTANCE.mouseSensitivityYaw * turn;
+        roll *= FlightConfig.INSTANCE.mouseSensitivityRoll * turn;
 
-        if (!SwimConfig.INSTANCE.useDabrSensitivity) {
+        if (!FlightConfig.INSTANCE.useDabrSensitivity) {
             // Do a Barrel Roll multiplies the result by its own desktop sensitivity afterwards
-            // (yaw is 0.4 by default, which makes swimming turns feel stiff). Cancel it out.
+            // (yaw is 0.4 by default, which makes turns feel stiff). Cancel it out.
             var dabr = ModConfig.INSTANCE.getDesktopSensitivity();
             pitch /= nonZero(dabr.pitch);
             yaw /= nonZero(dabr.yaw);
