@@ -38,4 +38,15 @@ echo "### Entity: swimming methods"; jp net.minecraft.world.entity.Entity | grep
 echo; echo "### ServerPlayer present"; jp net.minecraft.server.level.ServerPlayer | head -2
 echo; echo "### AvatarRenderer.setupRotations"; jp net.minecraft.client.renderer.entity.player.AvatarRenderer | grep -E 'setupRotations'
 echo; echo "### AvatarRenderState.isVisuallySwimming"; jp net.minecraft.client.renderer.entity.state.AvatarRenderState net.minecraft.client.renderer.entity.state.LivingEntityRenderState | grep -E 'isVisuallySwimming'
+echo; echo "######## SWIM STATE FLOW DIAGNOSTICS ########"
+for C in net.minecraft.world.entity.Entity net.minecraft.world.entity.LivingEntity net.minecraft.world.entity.Avatar net.minecraft.world.entity.player.Player net.minecraft.client.player.AbstractClientPlayer net.minecraft.client.player.LocalPlayer net.minecraft.server.level.ServerPlayer net.minecraft.client.player.RemotePlayer; do
+  echo; echo "### $C : defines updateSwimming/updatePlayerPose/isSwimming/setSwimming/updateSwimAmount?"
+  jp $C | grep -E ' (updateSwimming|updatePlayerPose|isSwimming|setSwimming|updateSwimAmount|isVisuallySwimming|getDefaultDimensions|isUnderWater)\(' | head
+  echo "  -- methods that call setSwimming:"
+  jp $C | awk '/^  [a-zA-Z].*\(.*\).*;$/ {m=$0} /setSwimming/ && !/^  [a-zA-Z]/ {print "   in: " m "\n      " $0}' | head -12
+done
+echo; echo "### Player.updatePlayerPose body (invokes)"; body net.minecraft.world.entity.player.Player ' updatePlayerPose[(]' 'invoke'
+echo; echo "### Entity.updateSwimming body (invokes)"; body net.minecraft.world.entity.Entity ' updateSwimming[(]' 'invoke'
+echo; echo "### Player.tick body (invokes)"; body net.minecraft.world.entity.player.Player ' tick[(]' 'invoke' | head -30
+echo; echo "### callers of updateSwimming"; for C in net.minecraft.world.entity.Entity net.minecraft.world.entity.LivingEntity net.minecraft.world.entity.player.Player net.minecraft.client.player.LocalPlayer; do jp $C | awk -v c=$C '/^  [a-zA-Z].*\(.*\).*;$/ {m=$0} /updateSwimming/ && !/^  [a-zA-Z]/ {print c ": in " m}' | head -3; done
 exit 0
