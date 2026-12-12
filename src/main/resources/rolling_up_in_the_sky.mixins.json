@@ -7,7 +7,7 @@
   ],
   "client": [
     "PlayerMixin",
-    "ClientEntityMixin",
+    "ClientFlightPoseMixin",
     "AvatarRendererMixin"
   ],
   "injectors": {
