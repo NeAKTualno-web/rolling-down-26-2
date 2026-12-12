@@ -15,7 +15,7 @@
 	},
 	"license": "MIT",
 	"icon": "assets/rolling_up_in_the_sky/icon.png",
-	"environment": "client",
+	"environment": "*",
 	"entrypoints": {
 		"client": [
 			"dev.enjarai.rollingupinthesky.RollingUpInTheSky"
@@ -27,7 +27,7 @@
 	"mixins": [
 		{
 			"config": "rolling_up_in_the_sky.mixins.json",
-			"environment": "client"
+			"environment": "*"
 		}
 	],
 	"suggests": {

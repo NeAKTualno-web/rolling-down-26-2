@@ -2,10 +2,14 @@
   "required": true,
   "package": "dev.enjarai.rollingupinthesky.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": [
-    "PlayerMixin"
+  "mixins": [
+    "ServerFlightPoseMixin"
   ],
-  "mixins": [],
+  "client": [
+    "PlayerMixin",
+    "ClientEntityMixin",
+    "AvatarRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

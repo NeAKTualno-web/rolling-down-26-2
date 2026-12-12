@@ -33,3 +33,8 @@ echo; echo "### LivingEntity.travel invokes"; body net.minecraft.world.entity.Li
 echo; echo "### LivingEntity.travelInAir invokes"; body net.minecraft.world.entity.LivingEntity ' travelInAir[(]' 'invoke'
 echo; echo "### Abilities members"; jp net.minecraft.world.entity.player.Abilities | grep -E 'flying|getFlyingSpeed|mayfly'
 echo; echo "### Player: any flying-speed override"; jp net.minecraft.world.entity.player.Player | grep -E 'getFlyingSpeed|isFlying'
+echo; echo "######## POSE DIAGNOSTICS ########"
+echo "### Entity: swimming methods"; jp net.minecraft.world.entity.Entity | grep -E ' (updateSwimming|setSwimming|isSwimming|isVisuallySwimming)\('
+echo; echo "### ServerPlayer present"; jp net.minecraft.server.level.ServerPlayer | head -2
+echo; echo "### AvatarRenderer.setupRotations"; jp net.minecraft.client.renderer.entity.player.AvatarRenderer | grep -E 'setupRotations'
+echo; echo "### AvatarRenderState.isVisuallySwimming"; jp net.minecraft.client.renderer.entity.state.AvatarRenderState net.minecraft.client.renderer.entity.state.LivingEntityRenderState | grep -E 'isVisuallySwimming'
