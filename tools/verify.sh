@@ -38,3 +38,4 @@ echo "### Entity: swimming methods"; jp net.minecraft.world.entity.Entity | grep
 echo; echo "### ServerPlayer present"; jp net.minecraft.server.level.ServerPlayer | head -2
 echo; echo "### AvatarRenderer.setupRotations"; jp net.minecraft.client.renderer.entity.player.AvatarRenderer | grep -E 'setupRotations'
 echo; echo "### AvatarRenderState.isVisuallySwimming"; jp net.minecraft.client.renderer.entity.state.AvatarRenderState net.minecraft.client.renderer.entity.state.LivingEntityRenderState | grep -E 'isVisuallySwimming'
+exit 0
